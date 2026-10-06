@@ -28,6 +28,7 @@ import {
   handleInitialNotification,
   onFcmTokenRefresh,
 } from '@services/notifications';
+import { initializeMetaSdk } from '@services/analytics';
 
 import type { NotificationProviderProps } from './@types';
 
@@ -45,6 +46,11 @@ const NotificationProvider = ({ children }: NotificationProviderProps) => {
       await ensureAndroidChannel();
 
       const granted = await requestNotificationPermission();
+
+      // iOS shows one system prompt at a time, so the ATT prompt must wait
+      // until the notification prompt has been answered.
+      await initializeMetaSdk();
+
       if (!granted) {
         // eslint-disable-next-line no-console
         console.log('[push] Notification permission not granted');

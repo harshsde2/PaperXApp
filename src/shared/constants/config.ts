@@ -103,6 +103,13 @@ export const API_UPLOAD_TIMEOUT = 120000; // 2 minutes for file uploads
  */
 export const PAYMENTS_ENABLED = true; // TEMP: matches server (payments still ON there). Set BOTH this + server .env to false together for free-launch.
 
+/**
+ * Meta (Facebook) App Events. Off in debug builds so local testing never
+ * pollutes production ad data. Set to `true` temporarily to verify events in
+ * Meta Events Manager → Test Events.
+ */
+export const META_EVENTS_ENABLED = !__DEV__;
+
 // Storage Keys
 export const STORAGE_KEYS = {
   AUTH_TOKEN: 'auth_token',

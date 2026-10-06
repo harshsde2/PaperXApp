@@ -299,6 +299,16 @@ export const createStyles = (theme: Theme) =>
       fontSize: 14,
       color: theme.colors.text.secondary,
     },
+    costErrorText: {
+      flex: 1,
+      fontSize: 14,
+      color: theme.colors.error.DEFAULT,
+    },
+    costRetryText: {
+      fontSize: 14,
+      fontWeight: fontWeightForPlatform('600'),
+      color: theme.colors.primary.DEFAULT,
+    },
     costValue: {
       fontSize: 14,
       fontWeight: fontWeightForPlatform('500'),

@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { View } from 'react-native';
 import { CustomButton } from '@shared/components/CustomButton';
 import { useNavigation, useRoute } from '@react-navigation/native';
@@ -11,6 +11,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAppDispatch } from '@store/hooks';
 import { updateUser } from '@store/slices/authSlice';
 import { storageService } from '@services/storage/storageService';
+import { logCompleteRegistration } from '@services/analytics';
 import { VerificationStatusScreenNavigationProp, VerificationStatusScreenRouteProp } from './@types';
 import { createStyles } from './styles';
 import { setRoles } from '@store/slices/roleSlice';
@@ -27,6 +28,14 @@ const VerificationStatusScreen = () => {
 
   // Get profile data from route params
   const { profileData } = route.params || {};
+
+  // Every role's registration flow ends here, right after the final submit
+  // succeeds. Logged on arrival (not on the button) so users who close the app
+  // on this screen are still counted.
+  useEffect(() => {
+    logCompleteRegistration(profileData?.primary_role ?? 'unknown');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // console.log('profileData', JSON.stringify(profileData, null, 2));
   // NOTE: Do NOT update Redux state or storage on screen load.

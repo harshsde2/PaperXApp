@@ -91,8 +91,8 @@ android {
         applicationId "com.paperxapp"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 2
-        versionName "1.01"
+        versionCode 3
+        versionName "1.02"
     }
     signingConfigs {
         debug {
@@ -111,11 +111,14 @@ android {
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
+            // Keep Meta SDK silent in debug; flip META_EVENTS_ENABLED in config.ts to test
+            manifestPlaceholders += [facebookAutoInit: "false"]
         }
         release {
             // Caution! In production, you need to generate your own keystore file.
             // see https://reactnative.dev/docs/signed-apk-android.
             signingConfig signingConfigs.release
+            manifestPlaceholders += [facebookAutoInit: "true"]
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }

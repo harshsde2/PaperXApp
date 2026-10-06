@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">Zupply</string>
+    <string name="facebook_app_id" translatable="false">1622779039234638</string>
+    <string name="facebook_client_token" translatable="false">251253356c00f9bb330f500de26325cb</string>
 </resources>

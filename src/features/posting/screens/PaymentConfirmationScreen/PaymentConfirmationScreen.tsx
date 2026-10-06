@@ -74,6 +74,14 @@ type RequirementType =
   | 'converter-jobwork-find'
   | 'converter-jobwork-give';
 
+// The quote endpoint rejects non-numeric thickness/quantity (422), but the form
+// fields are free text, so "1,000" or "350 gsm" would block the fee forever.
+function toQuoteNumber(value: unknown): number | null {
+  if (value == null || value === '') return null;
+  const n = parseFloat(String(value).replace(/,/g, ''));
+  return Number.isFinite(n) ? n : null;
+}
+
 const PaymentConfirmationScreen = () => {
   const navigation = useNavigation<any>();
   const route = useRoute<PaymentConfirmationScreenRouteProp>();
@@ -208,18 +216,24 @@ const PaymentConfirmationScreen = () => {
       inquiry_type: inquiryType,
       intent: fd.intent,
       material_id: fd.material_id ?? null,
-      thickness: fd.thickness ?? null,
+      thickness: toQuoteNumber(fd.thickness),
       thickness_unit: fd.thickness_unit,
-      size: fd.size ?? null,
+      size: fd.size == null || fd.size === '' ? null : String(fd.size),
       size_unit: fd.size_unit,
-      quantity: fd.quantity ?? null,
+      quantity: toQuoteNumber(fd.quantity),
       quantity_unit: fd.quantity_unit,
       urgency,
       machine_price_range: fd.machine_price_range ?? null,
     };
   }, [formData, listingDetails?.urgency, typedRequirementType, user?.primary_role]);
 
-  const { data: quote, isLoading: quoteLoading } = usePricingQuote(quoteSpecs, {
+  const {
+    data: quote,
+    isLoading: quoteLoading,
+    isError: quoteError,
+    isFetching: quoteFetching,
+    refetch: refetchQuote,
+  } = usePricingQuote(quoteSpecs, {
     enabled: !!formData,
   });
 
@@ -650,7 +664,14 @@ const PaymentConfirmationScreen = () => {
         <View style={styles.section}>
           <Text style={styles.sectionLabel}>Cost Breakdown</Text>
           <View style={styles.costCard}>
-            {quoteLoading || !quote ? (
+            {quoteError && !quoteFetching && !quote ? (
+              <View style={styles.costRow}>
+                <Text style={styles.costErrorText}>Couldn't calculate the fee.</Text>
+                <TouchableOpacity onPress={() => refetchQuote()} activeOpacity={0.7}>
+                  <Text style={styles.costRetryText}>Retry</Text>
+                </TouchableOpacity>
+              </View>
+            ) : quoteLoading || !quote ? (
               <View style={[styles.costRow]}>
                 <ActivityIndicator size="small" color={theme.colors.primary.DEFAULT} />
                 <Text style={styles.costLabel}>Calculating fee…</Text>

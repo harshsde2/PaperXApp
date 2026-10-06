@@ -22,10 +22,29 @@
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
 	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>fb1622779039234638</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleSignature</key>
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>FacebookAdvertiserIDCollectionEnabled</key>
+	<true/>
+	<key>FacebookAppID</key>
+	<string>1622779039234638</string>
+	<key>FacebookAutoLogAppEventsEnabled</key>
+	<true/>
+	<key>FacebookClientToken</key>
+	<string>251253356c00f9bb330f500de26325cb</string>
+	<key>FacebookDisplayName</key>
+	<string>Zupply</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSAppTransportSecurity</key>
@@ -41,6 +60,8 @@
 	<string>PaperX needs access to your location to show your warehouse locations on the map and help you find nearby suppliers.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>PaperX needs access to your location to show your warehouse locations on the map and help you find nearby suppliers.</string>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>Zupply uses this to measure which of our ads brought you here, so we can show relevant offers from paper and packaging businesses and avoid irrelevant ones.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Zupply needs access to your photo library so you can attach product photos, sample images, and dispatch proof photos to your posts and orders.</string>
 	<key>RCTNewArchEnabled</key>
